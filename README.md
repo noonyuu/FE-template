@@ -26,7 +26,7 @@ React + Vite + Tailwind CSS のフロントエンド用テンプレートです�
 
 ## Setup
 
-Node.js 24 / pnpm を前提にしています。
+Node.js / pnpm のバージョンは `.node-version`（Node.js 24系）と `package.json` の `packageManager`（pnpm 11系、Corepack 経由で自動適用）で固定しています。`engines.node` は React Router v8 の要件に合わせて `>=22.22.0` です。
 
 ```bash
 pnpm install
@@ -43,11 +43,17 @@ pnpm exec lefthook install
 # Start development server
 pnpm dev
 
-# Build
+# Build（typecheck を含む）
 pnpm build
 
-# Lint & Format
+# Lint & Format のチェック（CI 用・書き換えなし）
 pnpm lint
+
+# Lint & Format の自動修正
+pnpm lint:fix
+
+# Typecheck のみ
+pnpm typecheck
 
 # Preview
 pnpm preview
