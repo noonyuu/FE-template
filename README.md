@@ -29,6 +29,7 @@ React + Vite + Tailwind CSS のフロントエンド用テンプレートです�
 
 - **Vitest 5.1** - ユニット/コンポーネントテスト（jsdom）
 - **Testing Library** - コンポーネントテスト（`@testing-library/react` + `jest-dom` + `user-event`）
+- **Storybook 10.6** - コンポーネントカタログ（addon-docs / addon-a11y）
 
 ## Setup
 
@@ -70,6 +71,12 @@ pnpm test:watch
 # テスト（カバレッジ付き、coverage/ にレポート出力）
 pnpm test:coverage
 
+# Storybook（localhost:6006）
+pnpm storybook
+
+# Storybook のビルド（storybook-static/ に出力）
+pnpm build-storybook
+
 # Preview
 pnpm preview
 ```
@@ -82,6 +89,14 @@ pnpm preview
 - feature のクエリ境界は `vi.mock` + `vi.hoisted` で制御する（例: `src/features/example/example-list.test.tsx`）
 - 環境変数は `vi.stubEnv` / `vi.unstubAllEnvs` で制御する
 - カバレッジは v8 プロバイダ。対象外: テスト・stories・`src/test/`・`main.tsx`
+
+## Storybook
+
+ストーリーはテストと同様に対象コンポーネントと同じディレクトリに `<name>.stories.tsx` として配置します。
+
+- `.storybook/preview.tsx` でアプリと同等のプロバイダ（QueryClientProvider / MemoryRouter）と `index.css` をグローバル適用済み。Router や TanStack Query に依存するコンポーネントもそのままストーリー化できます
+- 状態を持つコンポーネントはパターンごとにストーリーを分ける（例: `button.stories.tsx` の variant / size / disabled）
+- addon-a11y によりアクセシビリティ違反がパネルで検出できます
 
 ## Directory Structure
 
