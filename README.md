@@ -30,6 +30,7 @@ React + Vite + Tailwind CSS のフロントエンド用テンプレートです�
 - **Vitest 5.1** - ユニット/コンポーネントテスト（jsdom）
 - **Testing Library** - コンポーネントテスト（`@testing-library/react` + `jest-dom` + `user-event`）
 - **Storybook 10.6** - コンポーネントカタログ（addon-docs / addon-a11y）
+- **Playwright 1.65** - E2E テスト（chromium）
 
 ## Setup
 
@@ -77,6 +78,9 @@ pnpm storybook
 # Storybook のビルド（storybook-static/ に出力）
 pnpm build-storybook
 
+# E2E テスト（production build に対して実行。初回は pnpm exec playwright install chromium が必要）
+pnpm test:e2e
+
 # Preview
 pnpm preview
 ```
@@ -89,6 +93,8 @@ pnpm preview
 - feature のクエリ境界は `vi.mock` + `vi.hoisted` で制御する（例: `src/features/example/example-list.test.tsx`）
 - 環境変数は `vi.stubEnv` / `vi.unstubAllEnvs` で制御する
 - カバレッジは v8 プロバイダ。対象外: テスト・stories・`src/test/`・`main.tsx`
+
+E2E テストはユニットテストと異なり `e2e/` ディレクトリに `<name>.spec.ts` として配置します。`webServer` 設定により production build (`pnpm build && pnpm preview`) に対して自動で実行されます。ブラウザを追加する場合は `playwright.config.ts` の `projects` を編集してください。
 
 ## Storybook
 
