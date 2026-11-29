@@ -32,6 +32,15 @@ React + Vite + Tailwind CSS のフロントエンド用テンプレートです�
 - **Storybook 10.6** - コンポーネントカタログ（addon-docs / addon-a11y）
 - **Playwright 1.65** - E2E テスト（chromium）
 
+## CI
+
+`.github/workflows/ci.yml` で PR および main への push 時に以下を実行します。
+
+- **check**: lint / typecheck / ユニットテスト / build / storybook build
+- **e2e**: Playwright（失敗時はレポートを artifact として保存）
+
+Node.js は `.node-version`、pnpm は `package.json` の `packageManager` から自動で解決されます。GitHub Actions のバージョンも Dependabot で週次更新されます。
+
 ## Setup
 
 Node.js / pnpm のバージョンは `.node-version`（Node.js 24系）と `package.json` の `packageManager`（pnpm 11系、Corepack 経由で自動適用）で固定しています。`engines.node` は React Router v8 の要件に合わせて `>=22.22.0` です。
