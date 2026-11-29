@@ -7,8 +7,8 @@ React + Vite + Tailwind CSS のフロントエンド用テンプレートです�
 ### Frontend
 
 - **React 19.3** - UI Library
-- **React Router 7.18** - Routing
-- **TypeScript 7.0** - Type-safe Development
+- **React Router 8.5** - Routing（データモード: `createBrowserRouter`）
+- **TypeScript 7.0** - Type-safe Development（strict + `noUncheckedIndexedAccess` 等）
 
 ### Styling
 
@@ -59,15 +59,56 @@ pnpm typecheck
 pnpm preview
 ```
 
+## Directory Structure
+
+```
+src/
+├── main.tsx            # エントリポイント（RouterProvider をマウント）
+├── app/                # アプリケーション全体の設定
+│   └── router.tsx      # createBrowserRouter によるルート定義
+├── routes/             # ルート（ページ）コンポーネント
+│   ├── root.tsx        # レイアウト（Outlet を描画）
+│   ├── home.tsx
+│   └── not-found.tsx   # 404（path: "*"）
+├── components/         # ドメイン非依存の汎用コンポーネント
+│   ├── button.tsx      # cva によるバリアント付き Button
+│   └── route-error.tsx # ルートの ErrorBoundary
+├── features/           # 機能単位のモジュール（コンポーネント・hooks・クエリ）
+├── lib/                # env / fetcher / utils などの基盤ユーティリティ
+└── hooks/              # 汎用カスタムフック
+```
+
+### 規約
+
+- ファイル名は **kebab-case**、コンポーネント名は **PascalCase**（例: `route-error.tsx` → `RouteError`）
+- ルートコンポーネントは `routes/` に `<name>.tsx` として配置し、`router.tsx` から `lazy` で読み込む（コード分割）
+- 複数ルートで使うドメイン非依存の部品は `components/`、機能に閉じる部品は `features/<name>/` に配置する
+- ルートには `ErrorBoundary` として `RouteError` を指定し、例外時のフォールバックを統一する
+
+## Environment Variables
+
+環境変数は `.env.sample` をコピーして `.env` を作成します（Vite では `VITE_` から始まる変数だけがクライアントに公開されます）。
+
+```bash
+cp .env.sample .env
+```
+
+アプリコードからは `import.meta.env` を直接参照せず、`src/lib/env.ts` 経由でアクセスします。必須変数は未設定時にエラーになるため、追加時は `env.ts`・`.env.sample`・`vite-env.d.ts` の3箇所を更新してください。
+
+```ts
+import { env } from "@/lib/env";
+
+env.apiBaseUrl; // string（未設定なら throw）
+```
+
 ## Path Alias
 
 `@/` は `src/` を指します（`vite.config.ts` と `tsconfig.*.json` の `paths` で設定）。
 
 ```ts
-import App from "@/App";
+import { Button } from "@/components/button";
 ```
 
 ## Notes
 
 - `react` と `react-dom` はバージョンを完全一致させる必要があります（ずれると実行時に `Incompatible React versions` エラーになります）。Dependabot は `groups` で両方を同じ PR で上げる設定にしています。
-- 環境変数は `.env.sample` を参考に `.env` を作成してください（Vite では `VITE_` から始まる変数だけがクライアントに公開されます）。
