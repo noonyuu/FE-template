@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { Button } from "@/components/button";
+import { ExampleList } from "@/features/example/example-list";
 
 export function HomePage() {
 	const [count, setCount] = useState(0);
@@ -27,6 +28,7 @@ export function HomePage() {
 				</Link>
 				へアクセスすると 404 ページが表示されます。
 			</p>
+			<ExampleList />
 		</div>
 	);
 }
