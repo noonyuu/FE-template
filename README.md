@@ -8,6 +8,7 @@ React + Vite + Tailwind CSS のフロントエンド用テンプレートです�
 
 - **React 19.3** - UI Library
 - **React Router 8.5** - Routing（データモード: `createBrowserRouter`）
+- **TanStack Query 5.108** - サーバー状態管理（fetch・キャッシュ）
 - **TypeScript 7.0** - Type-safe Development（strict + `noUncheckedIndexedAccess` 等）
 
 ### Styling
@@ -84,6 +85,20 @@ src/
 - ルートコンポーネントは `routes/` に `<name>.tsx` として配置し、`router.tsx` から `lazy` で読み込む（コード分割）
 - 複数ルートで使うドメイン非依存の部品は `components/`、機能に閉じる部品は `features/<name>/` に配置する
 - ルートには `ErrorBoundary` として `RouteError` を指定し、例外時のフォールバックを統一する
+
+## Data Fetching
+
+サーバー状態は TanStack Query で管理します。`src/app/providers.tsx` の `AppProviders` が `QueryClientProvider` を提供し、開発時は DevTools が有効になります。
+
+- クエリ定義は `queryOptions()` で feature ごとに作成する（例: `src/features/example/api.ts`）
+- API 呼び出しには `src/lib/fetcher.ts` の `fetcher` を使う（`VITE_API_BASE_URL` をベースにし、非 2xx を `FetchError` として throw）
+- デフォルトオプションは `src/lib/query-client.ts` で一元管理（`staleTime: 30s` / `retry: 1`）
+
+```ts
+const { data, isPending, isError, error } = useQuery(exampleQueryOptions);
+```
+
+`src/features/example/` は雛形です。実際の開発では削除して、feature ごとに同じ構成（`api.ts` + コンポーネント）を作成してください。
 
 ## Environment Variables
 
