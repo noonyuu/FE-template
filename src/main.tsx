@@ -1,14 +1,16 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter } from "react-router";
+import { RouterProvider } from "react-router";
+import { router } from "@/app/router";
 import "./index.css";
-import App from "./App.tsx";
 
-// biome-ignore lint/style/noNonNullAssertion: true
-createRoot(document.getElementById("root")!).render(
+const container = document.getElementById("root");
+if (!container) {
+	throw new Error("Root element (#root) not found");
+}
+
+createRoot(container).render(
 	<StrictMode>
-		<BrowserRouter>
-			<App />
-		</BrowserRouter>
+		<RouterProvider router={router} />
 	</StrictMode>,
 );
