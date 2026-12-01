@@ -12,12 +12,12 @@
 
 ## 一覧
 
-| # | タイトル | ステータス |
-|---|---------|-----------|
-| [0001](./0001-react-router-data-mode.md) | React Router はデータモードで使用する | 採用 |
-| [0002](./0002-tanstack-query.md) | サーバー状態管理に TanStack Query を採用する | 採用 |
-| [0003](./0003-plain-tailwind-with-cva.md) | UI は素の Tailwind + cva で構築しコンポーネントライブラリを持ち込まない | 採用 |
-| [0004](./0004-jsdom-as-test-environment.md) | テスト環境に jsdom を採用する | 採用 |
-| [0005](./0005-colocated-tests-and-stories.md) | テストとストーリーは対象ファイルに colocate する | 採用 |
-| [0006](./0006-env-validation.md) | 環境変数バリデーションはゼロ依存の遅延評価で実装する | 採用 |
-| [0007](./0007-exact-version-pinning.md) | 依存バージョンを完全一致で固定し公開から7日経過した版を採用する | 採用 |
+| #                                             | タイトル                                                                | ステータス |
+| --------------------------------------------- | ----------------------------------------------------------------------- | ---------- |
+| [0001](./0001-react-router-data-mode.md)      | React Router はデータモードで使用する                                   | 採用       |
+| [0002](./0002-tanstack-query.md)              | サーバー状態管理に TanStack Query を採用する                            | 採用       |
+| [0003](./0003-plain-tailwind-with-cva.md)     | UI は素の Tailwind + cva で構築しコンポーネントライブラリを持ち込まない | 採用       |
+| [0004](./0004-jsdom-as-test-environment.md)   | テスト環境に jsdom を採用する                                           | 採用       |
+| [0005](./0005-colocated-tests-and-stories.md) | テストとストーリーは対象ファイルに colocate する                        | 採用       |
+| [0006](./0006-env-validation.md)              | 環境変数バリデーションはゼロ依存の遅延評価で実装する                    | 採用       |
+| [0007](./0007-exact-version-pinning.md)       | 依存バージョンを完全一致で固定し公開から7日経過した版を採用する         | 採用       |
