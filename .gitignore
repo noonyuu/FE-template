@@ -34,3 +34,10 @@ CLAUDE.md
 # Test coverage
 coverage/
 .vitest/
+
+*storybook.log
+storybook-static
+
+# Playwright
+playwright-report/
+test-results/
