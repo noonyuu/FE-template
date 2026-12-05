@@ -17,6 +17,7 @@
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"test:coverage": "vitest run --coverage",
+		"test:e2e": "playwright test",
 		"preview": "vite preview",
 		"storybook": "storybook dev -p 6006",
 		"build-storybook": "storybook build"
@@ -35,6 +36,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.8",
+		"@playwright/test": "1.65.1",
 		"@storybook/addon-a11y": "10.6.8",
 		"@storybook/addon-docs": "10.6.8",
 		"@storybook/react-vite": "10.6.8",
