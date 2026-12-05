@@ -25,6 +25,22 @@ React + Vite + Tailwind CSS のフロントエンド用テンプレートです�
 - **Biome 2.6** - Linter & Formatter
 - **Lefthook 2.2** - Git Hook Manager（pre-commit で Biome を実行）
 
+### Testing
+
+- **Vitest 5.1** - ユニット/コンポーネントテスト（jsdom）
+- **Testing Library** - コンポーネントテスト（`@testing-library/react` + `jest-dom` + `user-event`）
+- **Storybook 10.6** - コンポーネントカタログ（addon-docs / addon-a11y）
+- **Playwright 1.65** - E2E テスト（chromium）
+
+## CI
+
+`.github/workflows/ci.yml` で PR および main への push 時に以下を実行します。
+
+- **check**: lint / typecheck / ユニットテスト / build / storybook build
+- **e2e**: Playwright（失敗時はレポートを artifact として保存）
+
+Node.js は `.node-version`、pnpm は `package.json` の `packageManager` から自動で解決されます。GitHub Actions のバージョンも Dependabot で週次更新されます。
+
 ## Setup
 
 Node.js / pnpm のバージョンは `.node-version`（Node.js 24系）と `package.json` の `packageManager`（pnpm 11系、Corepack 経由で自動適用）で固定しています。`engines.node` は React Router v8 の要件に合わせて `>=22.22.0` です。
@@ -56,9 +72,46 @@ pnpm lint:fix
 # Typecheck のみ
 pnpm typecheck
 
+# テスト（1回実行）
+pnpm test
+
+# テスト（watch）
+pnpm test:watch
+
+# テスト（カバレッジ付き、coverage/ にレポート出力）
+pnpm test:coverage
+
+# Storybook（localhost:6006）
+pnpm storybook
+
+# Storybook のビルド（storybook-static/ に出力）
+pnpm build-storybook
+
+# E2E テスト（production build に対して実行。初回は pnpm exec playwright install chromium が必要）
+pnpm test:e2e
+
 # Preview
 pnpm preview
 ```
+
+## Testing
+
+テストは対象ファイルと同じディレクトリに `<name>.test.ts(x)` として配置します（colocation）。
+
+- QueryClient / Router に依存するコンポーネントは `src/test/utils.tsx` の `renderWithProviders` で描画する（テストごとに新しい QueryClient・`retry: false`・MemoryRouter 付き）
+- feature のクエリ境界は `vi.mock` + `vi.hoisted` で制御する（例: `src/features/example/example-list.test.tsx`）
+- 環境変数は `vi.stubEnv` / `vi.unstubAllEnvs` で制御する
+- カバレッジは v8 プロバイダ。対象外: テスト・stories・`src/test/`・`main.tsx`
+
+E2E テストはユニットテストと異なり `e2e/` ディレクトリに `<name>.spec.ts` として配置します。`webServer` 設定により production build (`pnpm build && pnpm preview`) に対して自動で実行されます。ブラウザを追加する場合は `playwright.config.ts` の `projects` を編集してください。
+
+## Storybook
+
+ストーリーはテストと同様に対象コンポーネントと同じディレクトリに `<name>.stories.tsx` として配置します。
+
+- `.storybook/preview.tsx` でアプリと同等のプロバイダ（QueryClientProvider / MemoryRouter）と `index.css` をグローバル適用済み。Router や TanStack Query に依存するコンポーネントもそのままストーリー化できます
+- 状態を持つコンポーネントはパターンごとにストーリーを分ける（例: `button.stories.tsx` の variant / size / disabled）
+- addon-a11y によりアクセシビリティ違反がパネルで検出できます
 
 ## Directory Structure
 
@@ -76,7 +129,8 @@ src/
 │   └── route-error.tsx # ルートの ErrorBoundary
 ├── features/           # 機能単位のモジュール（コンポーネント・hooks・クエリ）
 ├── lib/                # env / fetcher / utils などの基盤ユーティリティ
-└── hooks/              # 汎用カスタムフック
+├── hooks/              # 汎用カスタムフック
+└── test/               # テストのセットアップと共通ユーティリティ
 ```
 
 ### 規約
@@ -123,6 +177,10 @@ env.apiBaseUrl; // string（未設定なら throw）
 ```ts
 import { Button } from "@/components/button";
 ```
+
+## Architecture Decision Records
+
+アーキテクチャ上の意思決定（ライブラリ選定・配置規約など）とその理由は [docs/adr/](./docs/adr/) に記録しています。新しい決定を行う際は ADR を追加してください。
 
 ## Notes
 
