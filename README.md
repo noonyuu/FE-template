@@ -178,6 +178,10 @@ env.apiBaseUrl; // string（未設定なら throw）
 import { Button } from "@/components/button";
 ```
 
+## Architecture Decision Records
+
+アーキテクチャ上の意思決定（ライブラリ選定・配置規約など）とその理由は [docs/adr/](./docs/adr/) に記録しています。新しい決定を行う際は ADR を追加してください。
+
 ## Notes
 
 - `react` と `react-dom` はバージョンを完全一致させる必要があります（ずれると実行時に `Incompatible React versions` エラーになります）。Dependabot は `groups` で両方を同じ PR で上げる設定にしています。
