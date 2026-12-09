@@ -24,8 +24,8 @@
 	},
 	"dependencies": {
 		"@tailwindcss/vite": "4.3.5",
-		"@tanstack/react-query": "5.108.4",
-		"@tanstack/react-query-devtools": "5.108.4",
+		"@tanstack/react-query": "5.108.6",
+		"@tanstack/react-query-devtools": "5.108.6",
 		"class-variance-authority": "0.7.1",
 		"clsx": "2.1.1",
 		"react": "19.3.1",
