@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+
 import { cn } from "./utils";
 
 describe("cn", () => {
@@ -11,6 +12,8 @@ describe("cn", () => {
 	});
 
 	it("supports conditional classes", () => {
-		expect(cn("base", false && "hidden", "visible")).toBe("base visible");
+		expect(cn("base", false, { hidden: false }, "visible")).toBe(
+			"base visible",
+		);
 	});
 });

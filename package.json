@@ -1,26 +1,23 @@
 {
 	"name": "fe-template",
-	"private": true,
 	"version": "0.0.0",
+	"private": true,
 	"type": "module",
-	"packageManager": "pnpm@12.30.1",
-	"engines": {
-		"node": ">=22.22.0",
-		"pnpm": ">=12"
-	},
 	"scripts": {
 		"dev": "vp dev",
 		"build": "tsc -b && vp build",
-		"lint": "biome check .",
-		"lint:fix": "biome check --write --unsafe .",
-		"typecheck": "tsc -b",
+		"lint": "vp lint",
+		"lint:fix": "vp check --fix",
+		"typecheck": "vp check --no-fmt --no-lint",
 		"test": "vp test run",
 		"test:watch": "vp test",
 		"test:coverage": "vp test run --coverage",
 		"test:e2e": "playwright test",
 		"preview": "vp preview",
 		"storybook": "storybook dev -p 6006",
-		"build-storybook": "storybook build"
+		"build-storybook": "storybook build",
+		"check": "vp check",
+		"fmt": "vp fmt"
 	},
 	"dependencies": {
 		"@tailwindcss/vite": "4.3.5",
@@ -35,7 +32,6 @@
 		"tailwindcss": "4.3.5"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
 		"@playwright/test": "1.66.1",
 		"@storybook/addon-a11y": "11.0.7",
 		"@storybook/addon-docs": "11.0.7",
@@ -53,7 +49,12 @@
 		"storybook": "11.0.7",
 		"typescript": "7.1.2",
 		"vite": "catalog:",
-		"vitest": "catalog:",
-		"vite-plus": "catalog:"
-	}
+		"vite-plus": "catalog:",
+		"vitest": "catalog:"
+	},
+	"engines": {
+		"node": ">=22.22.0",
+		"pnpm": ">=12"
+	},
+	"packageManager": "pnpm@12.30.1"
 }

@@ -1,5 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
+
 import { Button } from "@/components/button";
+
 import { exampleQueryOptions } from "./api";
 
 export function ExampleList() {
