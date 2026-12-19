@@ -1,6 +1,6 @@
-# FE テンプレート (2026/12/19)
+# FE テンプレート (2026/12/20)
 
-React + Vite + Tailwind CSS のフロントエンド用テンプレートです。
+React、Vite+、Tailwind CSS を使ったフロントエンド用テンプレートです。
 
 ## Tech Stack
 
@@ -17,13 +17,13 @@ React + Vite + Tailwind CSS のフロントエンド用テンプレートです�
 
 ### Build Tools
 
-- **Vite 8.4** - Fast Build Tool
+- **Vite+ 1.11** - 開発サーバー、ビルド、テスト、静的検査を `vp` に統一
 - **@vitejs/plugin-react 6.3** - React Fast Refresh
 
 ### Code Quality
 
-- **Biome 2.6** - Linter & Formatter
-- **Lefthook 2.3** - Git Hook Manager（pre-commit で Biome を実行）
+- **Oxlint / Oxfmt** - 型情報を使った lint、import と Tailwind CSS クラスの並べ替え
+- **Vite+ Hooks** - pre-commit で `vp staged` を実行
 
 ### Testing
 
@@ -36,7 +36,7 @@ React + Vite + Tailwind CSS のフロントエンド用テンプレートです�
 
 `.github/workflows/ci.yml` で PR および main への push 時に以下を実行します。
 
-- **check**: lint / typecheck / ユニットテスト / build / storybook build
+- **check**: vp check（整形・lint・型検査） / ユニットテスト / build / storybook build
 - **e2e**: Playwright（失敗時はレポートを artifact として保存）
 
 Node.js は `.node-version`、pnpm は `package.json` の `packageManager` から自動で解決されます。GitHub Actions のバージョンも Dependabot で週次更新されます。
@@ -48,11 +48,13 @@ Node.js / pnpm のバージョンは `.node-version`（Node.js 26 LTS）と `pac
 ```bash
 pnpm install --frozen-lockfile
 
-# Git hook（pre-commit で Biome）を有効化
-pnpm exec lefthook install
+# クローンごとに一度だけ Git hook を有効化
+pnpm exec vp config --hooks --no-agent
 ```
 
-`pnpm-workspace.yaml` の `allowBuilds` で lefthook の postinstall を止めているため、hook は上記コマンドで手動インストールしてください。
+Vite+ はローカル依存として導入済みです。`pnpm exec vp` で直接実行できます。VS Code では推奨拡張をインストールしてください。
+
+フックを有効にすると、このクローンの `core.hooksPath` が切り替わります。独自フックがある場合は先に設定を確認してください。コミット時はステージ済みのファイルに `vp check --fix` を実行します。
 
 ## Scripts
 
@@ -63,7 +65,13 @@ pnpm dev
 # Build（typecheck を含む）
 pnpm build
 
-# Lint & Format のチェック（CI 用・書き換えなし）
+# 整形・lint・型検査（CI と同じ）
+pnpm check
+
+# 整形のみ（書き換えあり）
+pnpm fmt
+
+# Lint
 pnpm lint
 
 # Lint & Format の自動修正
@@ -96,7 +104,7 @@ pnpm preview
 
 ## Testing
 
-テストは対象ファイルと同じディレクトリに `<name>.test.ts(x)` として配置します（colocation）。
+テスト API は `vite-plus/test` から import します。テストは対象ファイルと同じディレクトリに `<name>.test.ts(x)` として配置します（colocation）。
 
 - QueryClient / Router に依存するコンポーネントは `src/test/utils.tsx` の `renderWithProviders` で描画する（テストごとに新しい QueryClient・`retry: false`・MemoryRouter 付き）
 - feature のクエリ境界は `vi.mock` + `vi.hoisted` で制御する（例: `src/features/example/example-list.test.tsx`）
