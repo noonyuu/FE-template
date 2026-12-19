@@ -7,3 +7,11 @@ minimumReleaseAgeExclude:
   - "@tanstack/query-devtools@5.108.9"
   - "@tanstack/react-query-devtools@5.108.9"
   - "@tanstack/react-query@5.108.9"
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vitest: 5.1.2
+  vite-plus: 1.11.1
+  '@vitest/coverage-v8': 5.1.2
+overrides:
+  vite@*: 'catalog:'
+  vitest@*: 'catalog:'
