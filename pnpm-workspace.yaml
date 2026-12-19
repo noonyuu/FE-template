@@ -1,7 +1,6 @@
 allowBuilds:
   "@tailwindcss/oxide": false
   esbuild: false
-  lefthook: false
 minimumReleaseAgeExclude:
   - "@tanstack/query-core@5.108.9"
   - "@tanstack/query-devtools@5.108.9"
