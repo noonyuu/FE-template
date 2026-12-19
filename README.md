@@ -1,4 +1,4 @@
-# FE テンプレート (2026/11/11)
+# FE テンプレート (2026/12/19)
 
 React + Vite + Tailwind CSS のフロントエンド用テンプレートです。
 
@@ -9,7 +9,7 @@ React + Vite + Tailwind CSS のフロントエンド用テンプレートです�
 - **React 19.3** - UI Library
 - **React Router 8.5** - Routing（データモード: `createBrowserRouter`）
 - **TanStack Query 5.108** - サーバー状態管理（fetch・キャッシュ）
-- **TypeScript 7.0** - Type-safe Development（strict + `noUncheckedIndexedAccess` 等）
+- **TypeScript 7.1** - Type-safe Development（strict + `noUncheckedIndexedAccess` 等）
 
 ### Styling
 
@@ -17,20 +17,20 @@ React + Vite + Tailwind CSS のフロントエンド用テンプレートです�
 
 ### Build Tools
 
-- **Vite 8.3** - Fast Build Tool
-- **@vitejs/plugin-react-swc 4.3** - SWC-based React Plugin
+- **Vite 8.4** - Fast Build Tool
+- **@vitejs/plugin-react 6.3** - React Fast Refresh
 
 ### Code Quality
 
 - **Biome 2.6** - Linter & Formatter
-- **Lefthook 2.2** - Git Hook Manager（pre-commit で Biome を実行）
+- **Lefthook 2.3** - Git Hook Manager（pre-commit で Biome を実行）
 
 ### Testing
 
 - **Vitest 5.1** - ユニット/コンポーネントテスト（jsdom）
 - **Testing Library** - コンポーネントテスト（`@testing-library/react` + `jest-dom` + `user-event`）
-- **Storybook 10.6** - コンポーネントカタログ（addon-docs / addon-a11y）
-- **Playwright 1.65** - E2E テスト（chromium）
+- **Storybook 11.0** - コンポーネントカタログ（addon-docs / addon-a11y）
+- **Playwright 1.66** - E2E テスト（chromium）
 
 ## CI
 
@@ -43,10 +43,10 @@ Node.js は `.node-version`、pnpm は `package.json` の `packageManager` か�
 
 ## Setup
 
-Node.js / pnpm のバージョンは `.node-version`（Node.js 24系）と `package.json` の `packageManager`（pnpm 11系、Corepack 経由で自動適用）で固定しています。`engines.node` は React Router v8 の要件に合わせて `>=22.22.0` です。
+Node.js / pnpm のバージョンは `.node-version`（Node.js 26 LTS）と `package.json` の `packageManager`（pnpm 12系）で固定しています。`engines.node` は React Router v8 の要件に合わせて `>=22.22.0` です。
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 
 # Git hook（pre-commit で Biome）を有効化
 pnpm exec lefthook install
