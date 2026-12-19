@@ -1,7 +1,11 @@
+/// <reference types="vite/client" />
+
 import type { Preview } from "@storybook/react-vite";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router";
+
 import { createQueryClient } from "../src/lib/query-client";
+
 import "../src/index.css";
 
 const queryClient = createQueryClient();

@@ -29,8 +29,10 @@ updates:
         patterns:
           - "storybook"
           - "@storybook/*"
-      vitest:
+      vite-plus:
         patterns:
+          - "vite-plus"
+          - "@voidzero-dev/vite-plus-core"
           - "vitest"
           - "@vitest/*"
 

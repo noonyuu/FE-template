@@ -1,11 +1,29 @@
 import { fileURLToPath } from "node:url";
+
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vitest/config";
+import { defineConfig, lazyPlugins } from "vite-plus";
 
 // https://vite.dev/config/
 export default defineConfig({
-	plugins: [react(), tailwindcss()],
+	staged: { "*": "vp check --fix" },
+	fmt: {
+		useTabs: true,
+		printWidth: 80,
+		sortImports: {},
+		sortTailwindcss: {
+			stylesheet: "./src/index.css",
+			functions: ["cn", "cva", "clsx"],
+		},
+		ignorePatterns: ["pnpm-lock.yaml"],
+	},
+	lint: {
+		plugins: ["typescript", "react", "unicorn", "oxc", "jsx-a11y"],
+		jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+		rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+		options: { typeAware: true, typeCheck: true },
+	},
+	plugins: lazyPlugins(() => [react(), tailwindcss()]),
 	resolve: {
 		alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
 	},

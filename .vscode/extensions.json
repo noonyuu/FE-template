@@ -1,8 +1,7 @@
 {
 	"recommendations": [
-		"biomejs.biome",
+		"VoidZero.vite-plus-extension-pack",
 		"bradlc.vscode-tailwindcss",
-		"esbenp.prettier-vscode",
 		"vitest.explorer"
 	]
 }

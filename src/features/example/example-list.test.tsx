@@ -1,7 +1,9 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
+
 import { renderWithProviders } from "@/test/utils";
+
 import { ExampleList } from "./example-list";
 
 const { queryFn } = vi.hoisted(() => ({ queryFn: vi.fn() }));

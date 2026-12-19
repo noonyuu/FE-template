@@ -1,4 +1,5 @@
 import { createBrowserRouter } from "react-router";
+
 import { RouteError } from "@/components/route-error";
 import { RootLayout } from "@/routes/root";
 
