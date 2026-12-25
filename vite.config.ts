@@ -20,7 +20,51 @@ export default defineConfig({
 	lint: {
 		plugins: ["typescript", "react", "unicorn", "oxc", "jsx-a11y"],
 		jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-		rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+		// 既定の warn では検査が失敗せず CI を通ってしまう
+		categories: { correctness: "error" },
+		rules: {
+			"vite-plus/prefer-vite-plus-imports": "error",
+			eqeqeq: "error",
+			"no-restricted-properties": [
+				"error",
+				{
+					object: "document",
+					property: "addEventListener",
+					message:
+						"React のイベントハンドラを使う。外部の状態を購読する場合は useSyncExternalStore を検討する。",
+				},
+			],
+			"react/rules-of-hooks": "error",
+			"typescript/no-explicit-any": "error",
+			"typescript/no-non-null-assertion": "error",
+			"typescript/no-unsafe-type-assertion": "error",
+		},
+		overrides: [
+			{
+				files: ["src/{components,features,hooks,lib}/**"],
+				rules: {
+					"no-restricted-imports": [
+						"error",
+						{
+							patterns: [
+								{
+									group: [
+										"@/app/**",
+										"@/routes/**",
+										"@/features/**",
+										"../**/app/**",
+										"../**/routes/**",
+										"../**/features/**",
+									],
+									message:
+										"共通部品や feature から app / routes / 他の feature は参照しない。組み合わせは routes で行い、同じ feature 内は相対パスで import する。",
+								},
+							],
+						},
+					],
+				},
+			},
+		],
 		options: { typeAware: true, typeCheck: true },
 	},
 	plugins: lazyPlugins(() => [react(), tailwindcss()]),
