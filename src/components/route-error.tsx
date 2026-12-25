@@ -21,7 +21,7 @@ export function RouteError() {
 					{error.stack}
 				</pre>
 			)}
-			<Link to="/" className="text-blue-600 underline">
+			<Link to="/" className="text-brand-600 underline">
 				トップに戻る
 			</Link>
 		</div>

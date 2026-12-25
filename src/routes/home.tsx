@@ -24,7 +24,7 @@ export function HomePage() {
 				</Button>
 			</div>
 			<p>
-				<Link to="/no-such-page" className="text-blue-600 underline">
+				<Link to="/no-such-page" className="text-brand-600 underline">
 					存在しないページ
 				</Link>
 				へアクセスすると 404 ページが表示されます。

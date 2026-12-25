@@ -1,1 +1,23 @@
-@import "tailwindcss";
+@import "tailwindcss" source("./");
+
+/* docs やテストに書いた例を CSS に出力しないよう、走査対象をアプリのコードに絞る */
+@source "../index.html";
+@source "../.storybook";
+@source not "./**/*.test.{ts,tsx}";
+
+/*
+ * デザイントークンの唯一の定義場所。使い方は docs/styling.md を参照。
+ * 色以外のトークンを追加したら src/lib/utils.ts の cn() にも登録する。
+ */
+@theme {
+	/* ブランドカラー: 値を差し替えるとアプリ全体の主要色が変わる */
+	--color-brand-600: var(--color-blue-600);
+	--color-brand-700: var(--color-blue-700);
+
+	/* 文字サイズは text-xs〜text-4xl に限定する */
+	--text-5xl: initial;
+	--text-6xl: initial;
+	--text-7xl: initial;
+	--text-8xl: initial;
+	--text-9xl: initial;
+}
