@@ -21,6 +21,8 @@ updates:
         patterns:
           - "tailwindcss"
           - "@tailwindcss/*"
+          # プロジェクトの Tailwind を読み込んで検査するため、同じ PR で互換性を確認する
+          - "oxlint-tailwindcss"
       tanstack-query:
         patterns:
           - "@tanstack/react-query"
