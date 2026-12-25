@@ -14,6 +14,7 @@ React、Vite+、Tailwind CSS を使ったフロントエンド用テンプレー
 ### Styling
 
 - **Tailwind CSS 4.3** - Utility-first CSS Framework
+- **oxlint-tailwindcss** - クラスの書き方を `pnpm check` で検査（[スタイリング規約](./docs/styling.md)）
 
 ### Build Tools
 
@@ -126,6 +127,7 @@ E2E テストはユニットテストと異なり `e2e/` ディレクトリに `
 ```
 src/
 ├── main.tsx            # エントリポイント（RouterProvider をマウント）
+├── index.css           # デザイントークン（唯一の CSS ファイル）
 ├── app/                # アプリケーション全体の設定
 │   └── router.tsx      # createBrowserRouter によるルート定義
 ├── routes/             # ルート（ページ）コンポーネント
@@ -147,6 +149,12 @@ src/
 - ルートコンポーネントは `routes/` に `<name>.tsx` として配置し、`router.tsx` から `lazy` で読み込む（コード分割）
 - 複数ルートで使うドメイン非依存の部品は `components/`、機能に閉じる部品は `features/<name>/` に配置する
 - ルートには `ErrorBoundary` として `RouteError` を指定し、例外時のフォールバックを統一する
+
+## Styling
+
+スタイルは Tailwind のクラスだけで書き、色・グラデーション・アニメーションなどプロジェクト固有の値は `src/index.css` の `@theme` に定義します。`mt-[20px]` のような直書きや `!` は `pnpm check` でエラーになります。
+
+規約の一覧と、標準にない値を追加する手順は [docs/styling.md](./docs/styling.md) を参照してください。
 
 ## Data Fetching
 
