@@ -1,4 +1,6 @@
-import { isRouteErrorResponse, Link, useRouteError } from "react-router";
+import { isRouteErrorResponse, useRouteError } from "react-router";
+
+import { FallbackPage } from "./fallback-page";
 
 export function RouteError() {
 	const error = useRouteError();
@@ -13,7 +15,7 @@ export function RouteError() {
 	}
 
 	return (
-		<div className="flex flex-col items-center gap-4 py-16 text-center">
+		<FallbackPage>
 			<h1 className="text-xl font-semibold">{title}</h1>
 			{detail && <p className="text-gray-600">{detail}</p>}
 			{import.meta.env.DEV && error instanceof Error && error.stack && (
@@ -21,9 +23,6 @@ export function RouteError() {
 					{error.stack}
 				</pre>
 			)}
-			<Link to="/" className="text-blue-600 underline">
-				トップに戻る
-			</Link>
-		</div>
+		</FallbackPage>
 	);
 }
