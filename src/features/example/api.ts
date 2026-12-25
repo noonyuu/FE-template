@@ -6,8 +6,8 @@ export type ExampleItem = {
 };
 
 async function fetchExampleItems(): Promise<ExampleItem[]> {
-	// 実際の API に接続する場合は fetcher 経由に置き換える:
-	// return fetcher<ExampleItem[]>("/example");
+	// 実際の API に接続する場合は fetcher 経由に置き換える（parseExampleItems の書き方は README の Data Fetching を参照）:
+	// return parseExampleItems(await fetcher("/example"));
 	await new Promise((resolve) => setTimeout(resolve, 800));
 	return [
 		{ id: 1, title: "Example 1" },

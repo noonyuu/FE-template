@@ -7,9 +7,9 @@ import { createQueryClient } from "@/lib/query-client";
 
 function createTestQueryClient() {
 	const queryClient = createQueryClient();
-	queryClient.setDefaultOptions({
-		queries: { retry: false },
-	});
+	// setDefaultOptions は全体を置き換えるため、アプリの既定値を引き継いで retry だけ変える
+	const { queries } = queryClient.getDefaultOptions();
+	queryClient.setDefaultOptions({ queries: { ...queries, retry: false } });
 	return queryClient;
 }
 

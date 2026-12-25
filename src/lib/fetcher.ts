@@ -1,4 +1,4 @@
-import { env } from "@/lib/env";
+import { env } from "./env";
 
 export class FetchError extends Error {
 	readonly status: number;
@@ -10,12 +10,14 @@ export class FetchError extends Error {
 	}
 }
 
-export async function fetcher<T>(
+/** レスポンスの中身は実行時まで分からないため unknown で返す。呼び出し側で検証して型を付ける。 */
+export async function fetcher(
 	path: `/${string}`,
 	init?: RequestInit,
-): Promise<T> {
+): Promise<unknown> {
 	const headers = new Headers(init?.headers);
-	if (!headers.has("Content-Type")) {
+	// FormData などの Content-Type はブラウザに任せ、文字列の body だけを JSON とみなす
+	if (typeof init?.body === "string" && !headers.has("Content-Type")) {
 		headers.set("Content-Type", "application/json");
 	}
 
@@ -28,7 +30,7 @@ export async function fetcher<T>(
 		throw new FetchError(response);
 	}
 	if (response.status === 204) {
-		return undefined as T;
+		return undefined;
 	}
-	return (await response.json()) as T;
+	return response.json();
 }
